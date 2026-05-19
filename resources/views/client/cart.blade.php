@@ -6,190 +6,329 @@
     <title>Mi carrito | Origen Artesano</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
 </head>
-<body class="bg-stone-100 text-stone-900">
-    <main class="min-h-screen">
-        <section class="bg-gradient-to-br from-amber-900 via-stone-900 to-black text-white">
-            <div class="max-w-6xl mx-auto px-6 py-10">
-                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                    <div>
-                        <p class="text-amber-300 text-sm font-semibold tracking-wide uppercase">
-                            Origen Artesano
-                        </p>
 
-                        <h1 class="text-4xl font-bold mt-2">
-                            Mi carrito
-                        </h1>
+<body class="bg-[#0a0a0a] text-[#e5e5e5]">
 
-                        <p class="text-stone-200 mt-3">
-                            Revisa las piezas artesanales que agregaste antes de generar tu pedido
-                        </p>
-                    </div>
+    <!-- NAVBAR -->
 
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <a href="/catalogo"
-                           class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-5 py-3 rounded-xl transition text-center">
-                            Seguir comprando
-                        </a>
+    <header class="navbar">
 
-                        <a href="/cliente/dashboard"
-                           class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-5 py-3 rounded-xl transition text-center">
-                            Panel cliente
-                        </a>
-                    </div>
-                </div>
+        <div class="container nav-container">
+
+            <div class="flex items-center gap-6">
+
+                <a href="/cliente/dashboard" class="logo">
+                    ORIGEN <span>ARTESANO</span>
+                </a>
+
             </div>
-        </section>
 
-        <section class="max-w-6xl mx-auto px-6 py-10">
-            @if(session('success'))
-                <div class="bg-green-100 text-green-800 border border-green-200 rounded-xl p-4 mb-6 font-semibold">
-                    {{ session('success') }}
-                </div>
-            @endif
+            <nav class="nav-links">
 
-            @if(session('error'))
-                <div class="bg-red-100 text-red-800 border border-red-200 rounded-xl p-4 mb-6 font-semibold">
-                    {{ session('error') }}
-                </div>
-            @endif
+                <a href="/cliente/dashboard">
+                    Home
+                </a>
 
-            @if($cartItems->isEmpty())
-                <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-8 text-center">
-                    <h2 class="text-2xl font-bold">
-                        Tu carrito está vacío
-                    </h2>
+                <a href="/catalogo">
+                    Catálogo
+                </a>
 
-                    <p class="text-stone-600 mt-2">
-                        Explora el catálogo y agrega piezas artesanales para iniciar un pedido
-                    </p>
+                <a href="/cliente/carrito">
+                    Carrito
+                </a>
+
+                <a href="/cliente/pedidos">
+                    Pedidos
+                </a>
+
+                <!-- <a href="/verificar/TRZ-2026-0001">
+                    Certificados
+                </a> -->
+
+            </nav>
+
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+
+                <button type="submit" class="btn btn-outline">
+                    Cerrar sesión
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+    <main class="min-h-screen">
+
+        <!-- HERO -->
+
+        <section style = "padding-top: 120px;">
+
+            <div class="container">
+
+                <span class="hero-tag">
+                    PANEL CLIENTE
+                </span>
+
+                <h1 class="hero-title">
+                    Mi <strong>Carrito</strong>
+                </h1>
+
+                <p class="hero-text">
+                    Revisa las piezas artesanales que agregaste antes de generar tu pedido.
+                </p>
+
+                <!-- BOTON NUEVO -->
+
+                <div class="hero-buttons">
 
                     <a href="/catalogo"
-                       class="inline-block bg-amber-800 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-xl transition mt-6">
-                        Ver catálogo
+                       class="btn btn-primary">
+                        Seguir comprando
                     </a>
+
                 </div>
-            @else
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <section class="lg:col-span-2 space-y-4">
-                        @foreach($cartItems as $item)
-                            <article class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5">
-                                <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
-                                    <div class="md:col-span-1">
-                                        @php
-                                            $mainImage = $item->product->images->first();
-                                        @endphp
 
-                                        @if($mainImage)
-                                            <img src="{{ $mainImage->image_url }}"
-                                                 alt="{{ $item->product->name }}"
-                                                 class="w-full h-28 object-cover rounded-xl">
-                                        @else
-                                            <div class="w-full h-28 bg-stone-200 rounded-xl flex items-center justify-center text-stone-500 text-sm">
-                                                Sin imagen
-                                            </div>
-                                        @endif
-                                    </div>
+            </div>
 
-                                    <div class="md:col-span-2">
-                                        <p class="text-sm text-amber-800 font-semibold">
-                                            {{ $item->product->category ?? 'Artesanía' }}
-                                        </p>
+        </section>
 
-                                        <h2 class="text-xl font-bold mt-1">
-                                            {{ $item->product->name }}
-                                        </h2>
+        <!-- CONTENT -->
 
-                                        <p class="text-sm text-stone-500 mt-1">
-                                            {{ $item->product->artisan->workshop_name }}
-                                        </p>
+        <section style="padding: 60px 0;">
 
-                                        @if($item->product->authenticity_status === 'certificado')
-                                            <span class="inline-block bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full mt-3">
-                                                Certificada
-                                            </span>
-                                        @endif
-                                    </div>
+            <div class="container">
 
-                                    <div>
-                                        <p class="text-sm text-stone-500">
-                                            Cantidad
-                                        </p>
+                @if(session('success'))
 
-                                        <form method="POST" action="{{ route('client.cart.update', $item) }}" class="mt-2 flex gap-2">
-                                            @csrf
-                                            @method('PATCH')
+                    <div class="bg-green-500/10 border border-green-500/20 text-green-300 rounded-2xl p-4 mb-6">
+                        {{ session('success') }}
+                    </div>
 
-                                            <input type="number"
-                                                   name="quantity"
-                                                   value="{{ $item->quantity }}"
-                                                   min="1"
-                                                   class="w-20 rounded-lg border-stone-300">
+                @endif
 
-                                            <button type="submit"
-                                                    class="bg-stone-900 hover:bg-stone-800 text-white font-bold px-3 py-2 rounded-lg text-sm">
-                                                Actualizar
-                                            </button>
-                                        </form>
-                                    </div>
+                @if(session('error'))
 
-                                    <div class="text-right">
-                                        <p class="text-sm text-stone-500">
-                                            Subtotal
-                                        </p>
+                    <div class="bg-red-500/10 border border-red-500/20 text-red-300 rounded-2xl p-4 mb-6">
+                        {{ session('error') }}
+                    </div>
 
-                                        <p class="text-xl font-bold mt-1">
-                                            ${{ number_format($item->product->price * $item->quantity, 2) }}
-                                        </p>
+                @endif
 
-                                        <form method="POST" action="{{ route('client.cart.destroy', $item) }}" class="mt-3">
-                                            @csrf
-                                            @method('DELETE')
+                @if($cartItems->isEmpty())
 
-                                            <button type="submit"
-                                                    class="text-red-600 hover:text-red-700 font-bold text-sm">
-                                                Eliminar
-                                            </button>
-                                        </form>
-                                    </div>
-                                </div>
-                            </article>
-                        @endforeach
-                    </section>
+                    <div class="bg-[#121212] border border-[#262626] rounded-2xl p-10 text-center">
 
-                    <aside class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 h-fit">
-                        <h2 class="text-2xl font-bold">
-                            Resumen del pedido
+                        <h2 class="text-2xl font-bold text-white">
+                            Tu carrito está vacío
                         </h2>
 
-                        <div class="mt-5 space-y-3">
-                            <div class="flex justify-between border-b border-stone-200 pb-3">
-                                <span class="text-stone-600">Productos</span>
-                                <span class="font-bold">{{ $cartItems->count() }}</span>
-                            </div>
-
-                            <div class="flex justify-between border-b border-stone-200 pb-3">
-                                <span class="text-stone-600">Total</span>
-                                <span class="font-bold text-xl">${{ number_format($total, 2) }}</span>
-                            </div>
-                        </div>
-
-                        <form method="POST" action="{{ route('client.orders.store') }}" class="mt-6">
-                            @csrf
-
-                            <button type="submit"
-                                    class="w-full bg-amber-800 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-xl transition">
-                                Generar pedido
-                            </button>
-                        </form>
-
-                        <p class="text-sm text-stone-500 mt-3">
-                            El pago real se integrará en una fase posterior. En esta beta se genera un pedido pendiente
+                        <p class="text-neutral-400 mt-3">
+                            Explora el catálogo y agrega piezas artesanales para iniciar un pedido.
                         </p>
-                    </aside>
-                </div>
-            @endif
+
+                        <a href="/catalogo"
+                           class="inline-block btn btn-primary mt-8">
+                            Ver catálogo
+                        </a>
+
+                    </div>
+
+                @else
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                        <!-- PRODUCTOS -->
+
+                        <section class="lg:col-span-2 space-y-4">
+
+                            @foreach($cartItems as $item)
+
+                                <article class="bg-[#121212] border border-[#262626] rounded-2xl p-5">
+
+                                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+
+                                        <div class="md:col-span-1">
+
+                                            @php
+                                                $mainImage = $item->product->images->first();
+                                            @endphp
+
+                                            @if($mainImage)
+
+                                                <img src="{{ $mainImage->image_url }}"
+                                                     alt="{{ $item->product->name }}"
+                                                     class="w-full h-28 object-cover rounded-xl">
+
+                                            @else
+
+                                                <div class="w-full h-28 bg-[#1a1a1a] rounded-xl flex items-center justify-center text-neutral-500 text-sm">
+                                                    Sin imagen
+                                                </div>
+
+                                            @endif
+
+                                        </div>
+
+                                        <div class="md:col-span-2">
+
+                                            <p class="text-sm text-[#bd1e0f] font-semibold">
+                                                {{ $item->product->category ?? 'Artesanía' }}
+                                            </p>
+
+                                            <h2 class="text-xl font-bold mt-1 text-white">
+                                                {{ $item->product->name }}
+                                            </h2>
+
+                                            <p class="text-sm text-neutral-400 mt-1">
+                                                {{ $item->product->artisan->workshop_name }}
+                                            </p>
+
+                                            @if($item->product->authenticity_status === 'certificado')
+
+                                                <span class="inline-block bg-green-500/10 border border-green-500/20 text-green-300 text-xs font-bold px-3 py-1 rounded-full mt-3">
+                                                    Certificada
+                                                </span>
+
+                                            @endif
+
+                                        </div>
+
+                                        <div>
+
+                                            <p class="text-sm text-neutral-500">
+                                                Cantidad
+                                            </p>
+
+                                            <form method="POST"
+                                                  action="{{ route('client.cart.update', $item) }}"
+                                                  class="mt-2 flex gap-2">
+
+                                                @csrf
+                                                @method('PATCH')
+
+                                                <input type="number"
+                                                       name="quantity"
+                                                       value="{{ $item->quantity }}"
+                                                       min="1"
+                                                       class="w-20 bg-[#1a1a1a] border border-[#404040] text-white rounded-lg">
+
+                                                <button type="submit"
+                                                        class="bg-[#bd1e0f] hover:brightness-110 text-white font-bold px-3 py-2 rounded-lg text-sm transition">
+                                                    Actualizar
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                        <div class="text-right">
+
+                                            <p class="text-sm text-neutral-500">
+                                                Subtotal
+                                            </p>
+
+                                            <p class="text-xl font-bold mt-1 text-white">
+                                                ${{ number_format($item->product->price * $item->quantity, 2) }}
+                                            </p>
+
+                                            <form method="POST"
+                                                  action="{{ route('client.cart.destroy', $item) }}"
+                                                  class="mt-3">
+
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <button type="submit"
+                                                        class="text-red-400 hover:text-red-300 font-bold text-sm transition">
+                                                    Eliminar
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </div>
+
+                                </article>
+
+                            @endforeach
+
+                        </section>
+
+                        <!-- RESUMEN -->
+
+                        <aside class="bg-[#121212] border border-[#262626] rounded-2xl p-6 h-fit">
+
+                            <h2 class="text-2xl font-bold text-white">
+                                Resumen del pedido
+                            </h2>
+
+                            <div class="mt-5 space-y-3">
+
+                                <div class="flex justify-between border-b border-[#262626] pb-3">
+
+                                    <span class="text-neutral-400">
+                                        Productos
+                                    </span>
+
+                                    <span class="font-bold text-white">
+                                        {{ $cartItems->count() }}
+                                    </span>
+
+                                </div>
+
+                                <div class="flex justify-between border-b border-[#262626] pb-3">
+
+                                    <span class="text-neutral-400">
+                                        Total
+                                    </span>
+
+                                    <span class="font-bold text-2xl text-white">
+                                        ${{ number_format($total, 2) }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <form method="POST"
+                                  action="{{ route('client.orders.store') }}"
+                                  class="mt-6">
+
+                                @csrf
+
+                                <button type="submit"
+                                        class="w-full btn btn-primary">
+                                    Generar pedido
+                                </button>
+
+                            </form>
+
+                            <p class="text-sm text-neutral-500 mt-4 leading-relaxed">
+                                El pago real se integrará en una fase posterior.
+                                En esta beta se genera un pedido pendiente.
+                            </p>
+
+                        </aside>
+
+                    </div>
+
+                @endif
+
+            </div>
+
         </section>
+
     </main>
+
 </body>
 </html>

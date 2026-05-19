@@ -3,206 +3,376 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Panel cliente | Origen Artesano</title>
 
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
 </head>
-<body class="bg-stone-100 text-stone-900">
-    <main class="min-h-screen">
-        <section class="bg-gradient-to-br from-amber-900 via-stone-900 to-black text-white">
-            <div class="max-w-6xl mx-auto px-6 py-10">
-                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                    <div>
-                        <p class="text-amber-300 text-sm font-semibold tracking-wide uppercase">
-                            Origen Artesano
-                        </p>
 
-                        <h1 class="text-4xl font-bold mt-2">
-                            Panel del cliente
-                        </h1>
+<body>
 
-                        <p class="text-stone-200 mt-3">
-                            Bienvenido, {{ $user->name }}. Explora piezas artesanales certificadas, revisa tu carrito y consulta tus pedidos
-                        </p>
-                    </div>
+    <!-- NAVBAR -->
 
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <a href="/catalogo"
-                           class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-5 py-3 rounded-xl transition text-center">
-                            Ver catálogo
-                        </a>
+    <nav class="navbar">
 
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit"
-                                    class="w-full bg-red-600 hover:bg-red-500 text-white font-bold px-5 py-3 rounded-xl transition">
-                                Cerrar sesión
-                            </button>
-                        </form>
-                    </div>
+        <div class="container nav-container">
+
+            <a href="{{ route('client.dashboard') }}"
+               class="logo">
+
+                Origen <span>Artesano</span>
+
+            </a>
+
+            <div class="nav-links">
+
+                <a href="/cliente/dashboard">
+                    Home
+                </a>
+
+                <a href="/catalogo">
+                    Catálogo
+                </a>
+
+                <a href="/cliente/carrito">
+                    Carrito
+                </a>
+
+                <a href="/cliente/pedidos">
+                    Pedidos
+                </a>
+
+                <!-- <a href="/verificar/TRZ-2026-0001">
+                    Certificados
+                </a> -->
+
+            </div>
+
+            <form method="POST"
+                  action="{{ route('logout') }}">
+
+                @csrf
+
+                <button type="submit"
+                        class="btn btn-outline">
+
+                    Cerrar sesión
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="container hero-grid">
+
+            <div>
+
+                <span class="hero-tag">
+                    Panel del cliente
+                </span>
+
+                <h1 class="hero-title">
+
+                    Bienvenido
+                    <strong>{{ $user->name }}</strong>
+
+                </h1>
+
+                <p class="hero-text">
+
+                    Explora piezas artesanales certificadas,
+                    consulta pedidos, administra tu carrito y
+                    verifica autenticidad digital mediante
+                    certificados y códigos QR.
+
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="/catalogo"
+                       class="btn btn-primary">
+
+                        Explorar catálogo
+
+                    </a>
+
+                    <a href="/cliente/pedidos"
+                       class="btn btn-outline">
+
+                        Mis pedidos
+
+                    </a>
+
                 </div>
-            </div>
-        </section>
 
-        <section class="max-w-6xl mx-auto px-6 py-10">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
-                <article class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6">
-                    <p class="text-sm text-stone-500 font-semibold">
-                        Productos disponibles
-                    </p>
-                    <p class="text-4xl font-bold mt-2">
+            </div>
+
+            <!-- STATS -->
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+
+                    <div class="feature-number">
+                        𐃢
+                    </div>
+
+                    <h3 style= "font-weight:bold;">
+                        Productos
+                    </h3>
+
+                    <p>
+
                         {{ $availableProducts }}
-                    </p>
-                    <p class="text-stone-500 text-sm mt-2">
-                        Piezas publicadas
-                    </p>
-                </article>
+                        piezas artesanales disponibles.
 
-                <article class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6">
-                    <p class="text-sm text-stone-500 font-semibold">
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-number">
+                        𐃡
+                    </div>
+
+                    <h3 style= "font-weight:bold;">
                         Certificadas
-                    </p>
-                    <p class="text-4xl font-bold mt-2">
+                    </h3>
+
+                    <p>
+
                         {{ $certifiedProducts }}
-                    </p>
-                    <p class="text-stone-500 text-sm mt-2">
-                        Con autenticidad digital
-                    </p>
-                </article>
+                        piezas con autenticidad digital.
 
-                <article class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6">
-                    <p class="text-sm text-stone-500 font-semibold">
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-number">
+                        𐃢
+                    </div>
+
+                    <h3 style= "font-weight:bold;">
                         Carrito
-                    </p>
-                    <p class="text-4xl font-bold mt-2">
+                    </h3>
+
+                    <p>
+
                         {{ $cartItems }}
-                    </p>
-                    <p class="text-stone-500 text-sm mt-2">
-                        Productos agregados
-                    </p>
-                </article>
+                        productos agregados.
 
-                <article class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6">
-                    <p class="text-sm text-stone-500 font-semibold">
-                        Pedidos
                     </p>
-                    <p class="text-4xl font-bold mt-2">
-                        {{ $orders }}
-                    </p>
-                    <p class="text-stone-500 text-sm mt-2">
-                        Compras generadas
-                    </p>
-                </article>
+
+                </div>
+
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8">
-                <section class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-stone-200 p-6">
-                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                        <div>
-                            <h2 class="text-2xl font-bold">
-                                Piezas recomendadas
-                            </h2>
+        </div>
 
-                            <p class="text-stone-600 mt-1">
-                                Artesanías disponibles para explorar y verificar
-                            </p>
-                        </div>
+    </section>
 
-                        <a href="/catalogo"
-                           class="bg-amber-800 hover:bg-amber-700 text-white font-bold px-4 py-3 rounded-xl transition text-center">
-                            Ver catálogo completo
-                        </a>
-                    </div>
+    <!-- PRODUCTOS -->
 
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-                        @forelse($latestProducts as $product)
-                            <article class="border border-stone-200 rounded-2xl overflow-hidden">
-                                <div class="h-36 bg-stone-200">
-                                    @php
-                                        $mainImage = $product->images->first();
-                                    @endphp
+    <section>
 
-                                    @if($mainImage)
-                                        <img src="{{ $mainImage->image_url }}"
-                                             alt="{{ $product->name }}"
-                                             class="w-full h-full object-cover">
-                                    @else
-                                        <div class="w-full h-full flex items-center justify-center text-stone-500">
-                                            Sin imagen
-                                        </div>
-                                    @endif
+        <div class="container">
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:end;
+                gap:20px;
+                margin-bottom:64px;
+                flex-wrap:wrap;
+            ">
+
+                <div>
+
+                    <h2 class="section-title">
+                        Piezas recomendadas
+                    </h2>
+
+                    <p style="
+                        color:#737373;
+                        margin-top:10px;
+                    ">
+                        Artesanías certificadas disponibles
+                        para explorar y verificar
+                    </p>
+
+                </div>
+
+                <a href="/catalogo"
+                   class="btn btn-outline">
+
+                    Ver catálogo completo
+
+                </a>
+
+            </div>
+
+            <div class="products-grid">
+
+                @forelse($latestProducts as $product)
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            @php
+                                $mainImage = $product->images->first();
+                            @endphp
+
+                            @if($mainImage)
+
+                                <img src="{{ $mainImage->image_url }}"
+                                     alt="{{ $product->name }}"
+                                     style = "border-radius:8px;
+                                     margin-bottom:18px;">
+
+                            @else
+
+                                <div style="
+                                    width:100%;
+                                    height:100%;
+                                    display:flex;
+                                    align-items:center;
+                                    justify-content:center;
+                                    background:#1a1a1a;
+                                    color:#737373;
+                                ">
+
+                                    Sin imagen
+
                                 </div>
 
-                                <div class="p-4">
-                                    <p class="text-sm text-amber-800 font-semibold">
-                                        {{ $product->category ?? 'Artesanía' }}
-                                    </p>
+                            @endif
 
-                                    <h3 class="font-bold text-lg mt-1">
-                                        {{ $product->name }}
-                                    </h3>
+                            <div class="product-badge">
 
-                                    <p class="text-sm text-stone-500 mt-2">
-                                        {{ $product->artisan->workshop_name }}
-                                    </p>
+                                Certificado
 
-                                    <p class="font-bold mt-3">
-                                        ${{ number_format($product->price, 2) }}
-                                    </p>
-
-                                    <a href="{{ route('public.products.show', $product) }}"
-                                       class="block text-center bg-stone-900 hover:bg-stone-800 text-white text-sm font-bold px-3 py-2 rounded-xl transition mt-4">
-                                        Ver pieza
-                                    </a>
-                                </div>
-                            </article>
-                        @empty
-                            <div class="md:col-span-3 text-center text-stone-500 py-8">
-                                Todavía no hay productos disponibles
                             </div>
-                        @endforelse
-                    </div>
-                </section>
 
-                <aside class="space-y-6">
-                    <article class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6">
-                        <h2 class="text-2xl font-bold">
-                            Accesos rápidos
-                        </h2>
-
-                        <div class="mt-5 space-y-3">
-                            <a href="/catalogo"
-                               class="block border border-stone-200 hover:border-amber-700 rounded-xl p-4 transition">
-                                <p class="font-bold">Catálogo</p>
-                                <p class="text-sm text-stone-500 mt-1">Explorar artesanías</p>
-                            </a>
-
-                            <a href="/cliente/carrito"
-                               class="block border border-stone-200 hover:border-amber-700 rounded-xl p-4 transition">
-                                <p class="font-bold">Mi carrito</p>
-                                <p class="text-sm text-stone-500 mt-1">Ver productos agregados</p>
-                            </a>
-
-                            <a href="/cliente/pedidos"
-                               class="block border border-stone-200 hover:border-amber-700 rounded-xl p-4 transition">
-                                <p class="font-bold">Mis pedidos</p>
-                                <p class="text-sm text-stone-500 mt-1">Consultar compras</p>
-                            </a>
                         </div>
-                    </article>
 
-                    <article class="bg-amber-900 text-white rounded-2xl shadow-sm p-6">
-                        <h2 class="text-2xl font-bold">
-                            Compra con confianza
-                        </h2>
+                        <div class="product-info">
 
-                        <p class="mt-3 text-amber-100 leading-relaxed">
-                            Las piezas certificadas cuentan con folio, hash y código QR para verificar su autenticidad digital
-                        </p>
-                    </article>
-                </aside>
+                            <div>
+
+                                <h4>
+
+                                    {{ $product->name }}
+
+                                </h4>
+
+                                <p style="
+                                    color:#737373;
+                                    margin-top:8px;
+                                    font-size:14px;
+                                ">
+
+                                    {{ $product->artisan->workshop_name }}
+
+                                </p>
+
+                            </div>
+
+                            <p style="
+                                color:white;
+                                font-weight:700;
+                            ">
+
+                                ${{ number_format($product->price, 2) }}
+
+                            </p>
+
+                        </div>
+
+                        <a href="{{ route('public.products.show', $product) }}"
+                           class="btn btn-outline"
+                           style="
+                                width:100%;
+                                margin-top:20px;
+                                text-align:center;
+                           ">
+
+                            Ver pieza
+
+                        </a>
+
+                    </div>
+
+                @empty
+
+                    <div style="
+                        color:#737373;
+                    ">
+
+                        Todavía no hay productos disponibles
+
+                    </div>
+
+                @endforelse
+
             </div>
-        </section>
-    </main>
+
+        </div>
+
+    </section>
+
+    <!-- CTA -->
+
+    <section class="newsletter">
+
+        <div class="container" style = "margin-top:30px;">
+
+            <div class="newsletter-box">
+
+                <h2 class="section-title">
+
+                    Compra con confianza
+
+                </h2>
+
+                <p class="hero-text"
+                   style="
+                        margin:auto;
+                        margin-bottom:40px;
+                        margin-left:0;
+                   ">
+
+                    Las piezas certificadas cuentan con
+                    folio, hash y código QR para verificar
+                    su autenticidad digital.
+
+                </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
 </body>
 </html>

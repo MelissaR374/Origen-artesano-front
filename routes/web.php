@@ -12,7 +12,20 @@ use App\Http\Controllers\Artisan\ProductController as ArtisanProductController;
 use App\Http\Controllers\Client\DashboardController as ClientDashboardController;
 use App\Http\Controllers\Client\CartController;
 use App\Http\Controllers\Client\OrderController;
+use App\Http\Controllers\ClientCartController;
+use App\Http\Controllers\ClientOrderController;
 
+// Route::middleware(['auth'])->prefix('cliente')->name('client.')->group(function () {
+
+//     Route::get('/dashboard', function () {
+//         return view('client.dashboard');
+//     })->name('dashboard');
+
+//     Route::get('/carrito', [ClientCartController::class, 'index'])->name('cart');
+
+//     Route::get('/pedidos', [ClientOrderController::class, 'index'])->name('orders');
+
+// });
 
 Route::get('/', function () {
     return view('welcome');

@@ -6,142 +6,252 @@
     <title>Mis pedidos | Origen Artesano</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
 </head>
-<body class="bg-stone-100 text-stone-900">
-    <main class="min-h-screen">
-        <section class="bg-gradient-to-br from-amber-900 via-stone-900 to-black text-white">
-            <div class="max-w-6xl mx-auto px-6 py-10">
-                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                    <div>
-                        <p class="text-amber-300 text-sm font-semibold tracking-wide uppercase">
-                            Origen Artesano
-                        </p>
 
-                        <h1 class="text-4xl font-bold mt-2">
-                            Mis pedidos
-                        </h1>
+<body>
 
-                        <p class="text-stone-200 mt-3">
-                            Consulta los pedidos generados desde tu carrito
-                        </p>
-                    </div>
+    <!-- NAVBAR -->
 
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <a href="/catalogo"
-                           class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-5 py-3 rounded-xl transition text-center">
-                            Ver catálogo
-                        </a>
+    <header class="navbar">
 
-                        <a href="/cliente/dashboard"
-                           class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-5 py-3 rounded-xl transition text-center">
-                            Panel cliente
-                        </a>
+        <div class="container nav-container">
 
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit"
-                                    class="w-full bg-red-600 hover:bg-red-500 text-white font-bold px-5 py-3 rounded-xl transition">
-                                Cerrar sesión
-                            </button>
-                        </form>
-                    </div>
-                </div>
+            <div class="flex items-center gap-6">
+
+                <a href="/cliente/dashboard" class="logo">
+                    ORIGEN <span>ARTESANO</span>
+                </a>
+
             </div>
-        </section>
 
-        <section class="max-w-6xl mx-auto px-6 py-10">
+            <nav class="nav-links">
+
+                <a href="/cliente/dashboard">
+                    Home
+                </a>
+
+                <a href="/catalogo">
+                    Catálogo
+                </a>
+
+                <a href="/cliente/carrito">
+                    Carrito
+                </a>
+
+                <a href="/cliente/pedidos">
+                    Pedidos
+                </a>
+
+                <!-- <a href="/verificar/TRZ-2026-0001">
+                    Certificados
+                </a> -->
+
+
+            </nav>
+
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+
+                <button type="submit"
+                        class="btn btn-outline">
+                    Cerrar sesión
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+    <!-- HERO -->
+
+    <section style = "padding-top: 120px;">
+
+        <div class="container">
+
+            <span class="hero-tag">
+                PANEL CLIENTE
+            </span>
+
+            <h1 class="hero-title">
+                Mis <strong>Pedidos</strong>
+            </h1>
+
+            <p class="hero-text">
+                Consulta todos los pedidos generados desde tu carrito y verifica la autenticidad digital de cada pieza artesanal.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- CONTENT -->
+
+    <section style="margin-bottom: 60px;">
+
+        <div class="container">
+
             @if(session('success'))
-                <div class="bg-green-100 text-green-800 border border-green-200 rounded-xl p-4 mb-6 font-semibold">
+
+                <div class="mb-8 bg-green-500/10 border border-green-500/20 text-green-300 rounded-xl p-5">
                     {{ session('success') }}
                 </div>
+
             @endif
 
             @if($orders->isEmpty())
-                <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-8 text-center">
-                    <h2 class="text-2xl font-bold">
+
+                <div class="bg-[#121212] border border-[#262626] rounded-2xl p-10 text-center">
+
+                    <h2 class="text-3xl font-bold text-white">
                         Aún no tienes pedidos
                     </h2>
 
-                    <p class="text-stone-600 mt-2">
-                        Agrega piezas artesanales al carrito y genera tu primer pedido
+                    <p class="text-neutral-400 mt-4">
+                        Agrega piezas artesanales al carrito y genera tu primer pedido.
                     </p>
 
                     <a href="/catalogo"
-                       class="inline-block bg-amber-800 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-xl transition mt-6">
+                       class="btn btn-primary mt-8">
                         Explorar catálogo
                     </a>
+
                 </div>
+
             @else
-                <div class="space-y-6">
+
+                <div class="space-y-8">
+
                     @foreach($orders as $order)
-                        <article class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6">
-                            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-stone-200 pb-5">
-                                <div>
-                                    <p class="text-sm text-stone-500">
-                                        Pedido
-                                    </p>
 
-                                    <h2 class="text-2xl font-bold">
-                                        #{{ str_pad($order->id, 5, '0', STR_PAD_LEFT) }}
-                                    </h2>
+                        <article class="bg-[#121212] border border-[#262626] rounded-2xl overflow-hidden">
 
-                                    <p class="text-stone-500 mt-1">
-                                        Fecha: {{ optional($order->order_date)->format('d/m/Y H:i') }}
-                                    </p>
-                                </div>
+                            <!-- HEADER -->
 
-                                <div class="text-left md:text-right">
-                                    <span class="inline-block bg-amber-100 text-amber-800 text-sm font-bold px-4 py-2 rounded-full">
-                                        {{ ucfirst($order->status) }}
-                                    </span>
+                            <div class="p-8 border-b border-[#262626]">
 
-                                    <p class="text-3xl font-bold mt-3">
-                                        ${{ number_format($order->total, 2) }}
-                                    </p>
+                                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
 
-                                    <p class="text-sm text-stone-500 mt-1">
-                                        Método: {{ $order->payment_method }}
-                                    </p>
-                                </div>
-                            </div>
+                                    <div>
 
-                            <div class="mt-5 space-y-4">
-                                @foreach($order->items as $item)
-                                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-center border border-stone-200 rounded-xl p-4">
-                                        <div class="md:col-span-2">
-                                            <p class="font-bold">
-                                                {{ $item->product->name }}
-                                            </p>
+                                        <p class="text-sm text-neutral-500 uppercase tracking-[3px]">
+                                            Pedido
+                                        </p>
 
-                                            <p class="text-sm text-stone-500 mt-1">
-                                                Artesano: {{ $item->product->artisan->workshop_name }}
-                                            </p>
+                                        <h2 class="text-4xl font-bold text-white mt-2">
+                                            #{{ str_pad($order->id, 5, '0', STR_PAD_LEFT) }}
+                                        </h2>
 
-                                            @if($item->product->certificate)
-                                                <a href="{{ route('public.verify', $item->product->certificate->certificate_code) }}"
-                                                   class="inline-block text-sm text-amber-800 hover:text-amber-700 font-bold mt-2">
-                                                    Ver certificado
-                                                </a>
-                                            @endif
-                                        </div>
+                                        <p class="text-neutral-400 mt-3">
+                                            Fecha:
+                                            {{ optional($order->order_date)->format('d/m/Y H:i') }}
+                                        </p>
 
-                                        <div>
-                                            <p class="text-sm text-stone-500">Cantidad</p>
-                                            <p class="font-bold">{{ $item->quantity }}</p>
-                                        </div>
-
-                                        <div class="text-left md:text-right">
-                                            <p class="text-sm text-stone-500">Subtotal</p>
-                                            <p class="font-bold">${{ number_format($item->subtotal, 2) }}</p>
-                                        </div>
                                     </div>
-                                @endforeach
+
+                                    <div class="lg:text-right">
+
+                                        <span class="inline-block bg-[#1a1a1a] border border-[#404040] px-4 py-2 rounded-full text-sm text-white">
+                                            {{ ucfirst($order->status) }}
+                                        </span>
+
+                                        <p class="text-4xl font-bold text-white mt-4">
+                                            ${{ number_format($order->total, 2) }}
+                                        </p>
+
+                                        <p class="text-neutral-500 mt-2">
+                                            Método:
+                                            {{ $order->payment_method }}
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
                             </div>
+
+                            <!-- ITEMS -->
+
+                            <div class="p-8 space-y-5">
+
+                                @foreach($order->items as $item)
+
+                                    <div class="border border-[#262626] rounded-2xl p-6">
+
+                                        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
+
+                                            <div class="md:col-span-2">
+
+                                                <h3 class="text-xl font-bold text-white">
+                                                    {{ $item->product->name }}
+                                                </h3>
+
+                                                <p class="text-neutral-400 mt-2">
+                                                    Artesano:
+                                                    {{ $item->product->artisan->workshop_name }}
+                                                </p>
+
+                                                @if($item->product->certificate)
+
+                                                    <a href="{{ route('public.verify', $item->product->certificate->certificate_code) }}"
+                                                       class="inline-block text-sm text-[#bd1e0f] hover:text-red-400 font-semibold mt-4 transition">
+
+                                                        Ver certificado →
+
+                                                    </a>
+
+                                                @endif
+
+                                            </div>
+
+                                            <div>
+
+                                                <p class="text-sm text-neutral-500">
+                                                    Cantidad
+                                                </p>
+
+                                                <p class="text-2xl font-bold text-white mt-2">
+                                                    {{ $item->quantity }}
+                                                </p>
+
+                                            </div>
+
+                                            <div class="md:text-right">
+
+                                                <p class="text-sm text-neutral-500">
+                                                    Subtotal
+                                                </p>
+
+                                                <p class="text-2xl font-bold text-white mt-2">
+                                                    ${{ number_format($item->subtotal, 2) }}
+                                                </p>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                @endforeach
+
+                            </div>
+
                         </article>
+
                     @endforeach
+
                 </div>
+
             @endif
-        </section>
-    </main>
+
+        </div>
+
+    </section>
+
 </body>
 </html>
